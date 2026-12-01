@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /docs
+Allow: /terms
+Allow: /privacy
+Allow: /llms.txt
+Allow: /sitemap.xml
+
+Disallow: /api/
+Disallow: /t/
+Disallow: /admin
+Disallow: /console
+Disallow: /desk
+Disallow: /login
+Disallow: /onboarding
+Disallow: /invite/
+Disallow: /c/
+
+Sitemap: https://kf.keorigin.com/sitemap.xml

@@ -1,0 +1,40 @@
+name: 🐛 Bug 反馈
+description: 报告一个问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "感谢反馈！贴日志前请先去掉 API Key、Token、手机号等敏感信息。安全漏洞请走 Security → Report a vulnerability 私下报告。"
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 镜像 tag 或提交号（`docker compose images` 可查看）
+    validations:
+      required: true
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: 部署方式
+      options: ["一键安装脚本", "手动 docker compose", "本地开发", "官方在线版 kf.keorigin.com"]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: "1. 打开…\n2. 点击…\n3. 看到…"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: "`docker compose logs --tail 200 server`"
+      render: text

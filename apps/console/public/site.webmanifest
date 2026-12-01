@@ -1,0 +1,16 @@
+{
+  "name": "灵答 LingDa",
+  "short_name": "灵答",
+  "description": "企业级 AI 智能客服与业务 Agent 平台，支持多语言可放大浮窗、MCP / OpenAPI 业务直连、知识库混合检索与人工坐席协同。",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2563EB",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

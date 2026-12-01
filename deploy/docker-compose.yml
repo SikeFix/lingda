@@ -1,0 +1,73 @@
+name: lingda
+
+x-app: &app
+  # 默认使用 GitHub Actions 构建并推送到 GHCR 的镜像；LINGDA_TAG 由 release.sh 设为当前提交
+  image: ${LINGDA_IMAGE:-ghcr.io/sikefix/lingda}:${LINGDA_TAG:-latest}
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://lingda:${POSTGRES_PASSWORD}@postgres:5432/lingda
+    REDIS_URL: redis://redis:6379
+    DATA_DIR: /data
+  volumes:
+    - ../data/files:/data/files
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_started
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "3" }
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lingda
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: lingda
+    command: >
+      postgres -c shared_buffers=96MB -c effective_cache_size=256MB -c work_mem=8MB
+      -c maintenance_work_mem=64MB -c max_connections=40
+    volumes:
+      - ../data/postgres:/var/lib/postgresql/data
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lingda"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 48mb --maxmemory-policy noeviction
+    volumes:
+      - ../data/redis:/data
+    mem_limit: 64m
+
+  server:
+    <<: *app
+    # 仅在 release.sh --local-build 时使用（应急：GHCR 不可用时在本机构建，注意内存）
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    # 默认只监听本机（前面有 Nginx/Caddy 反代）；一键安装且无反代时 LINGDA_BIND=0.0.0.0
+    ports:
+      - "${LINGDA_BIND:-127.0.0.1}:${LINGDA_PORT:-19501}:19501"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:19501/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    <<: *app
+    command: ["node", "--enable-source-maps", "dist/worker.js"]
+    mem_limit: 256m

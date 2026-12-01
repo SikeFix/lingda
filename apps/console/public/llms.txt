@@ -1,0 +1,18 @@
+# 灵答 LingDa · 企业级 AI 客服与业务 Agent 平台
+
+> 灵答（LingDa）是由重庆科原基算信息科技有限公司打造的企业级智能客服与业务 Agent 平台。一行异步脚本即可为网站或应用接入多语言可放大 AI 客服浮窗，直连企业知识库与真实业务 API，并与人工客服工作台无缝协同。
+
+- 官方网站：[https://kf.keorigin.com/](https://kf.keorigin.com/)
+- 开发者接入中心：[https://kf.keorigin.com/docs](https://kf.keorigin.com/docs)
+- GitHub 产品主页：[https://github.com/SikeFix/lingda-ai](https://github.com/SikeFix/lingda-ai)
+- 用户服务协议：[https://kf.keorigin.com/terms](https://kf.keorigin.com/terms)
+- 隐私保护政策：[https://kf.keorigin.com/privacy](https://kf.keorigin.com/privacy)
+
+## 核心能力
+
+- **多端渠道与 5 语言浮窗 SDK**：一行 `<script src="https://kf.keorigin.com/widget.js" data-channel="ch_xxx" async></script>` 接入网页可放大/可长按拖拽浮窗与独立聊天页，支持简体中文、繁體中文、English、日本語、한국어，以及访客来源页面/语言/时区自动识别与 HMAC-SHA256 身份验签。
+- **混合检索企业知识库（RAG）**：支持 PDF、Word、Markdown 批量解析、官网页面爬取与 FAQ 录入，结合 pgvector 向量语义与关键词双路召回，输出附带来源依据的严谨回答。
+- **MCP 与 OpenAPI 3.0 业务直连**：支持远程 MCP（Streamable HTTP）与 OpenAPI 3.0 自动解析，让 AI 客服直接查询订单、核验会员权益、提交与追踪工单。
+- **Agent Skills 标准化业务流程**：按需加载 `SKILL.md` 服务 SOP，兼顾流程合规性与推理成本控制。
+- **人机协同工作台与移动端 CRM**：桌面端与手机端原生适配的人工坐席工作台，支持一键转人工、AI 回复草稿、AI 摘要、SLA 工单追踪、客户线索 CRM 导出及智能定期归档整理。
+- **开放模型生态（BYOK）与安全隔离**：兼容 DeepSeek、通义千问、智谱 GLM、Kimi、OpenAI、Claude、Gemini 及私有 vLLM/Ollama；绑定自有 API Key 不扣减平台额度；支持多租户隔离、AES-256-GCM 凭据加密、SSRF 防护及 Docker/K8s 私有化部署。

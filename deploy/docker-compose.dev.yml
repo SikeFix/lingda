@@ -1,0 +1,23 @@
+# 本地开发用：只启动数据库和 Redis，应用用 pnpm dev 在宿主机运行
+#   docker compose -f deploy/docker-compose.dev.yml up -d
+name: lingda-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: lingda
+      POSTGRES_PASSWORD: lingda
+      POSTGRES_DB: lingda
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - lingda-dev-pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  lingda-dev-pg:

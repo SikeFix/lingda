@@ -1,0 +1,21 @@
+{
+  "name": "lingda",
+  "private": true,
+  "version": "0.1.0",
+  "description": "灵答 LingDa - AI 客服 Agent 平台",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/** run build && pnpm --filter @lingda/console run build && pnpm --filter @lingda/server run build",
+    "typecheck": "pnpm -r run typecheck",
+    "start": "pnpm --filter @lingda/server run start"
+  },
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SikeFix/lingda.git"
+  },
+  "homepage": "https://kf.keorigin.com"
+}

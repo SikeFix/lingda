@@ -1,0 +1,34 @@
+{
+  "name": "@lingda/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsup --watch --onSuccess \"node --env-file=.env --enable-source-maps dist/index.js\"",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "worker": "node dist/worker.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "^1.6.1",
+    "@earendil-works/pi-ai": "^1.6.1",
+    "@earendil-works/pi-mcp": "^1.6.1",
+    "@hono/node-server": "^1.13.7",
+    "bullmq": "^5.34.0",
+    "hono": "^4.6.14",
+    "ioredis": "^5.4.2",
+    "jose": "^5.9.6",
+    "mammoth": "^1.8.0",
+    "postgres": "^3.4.5",
+    "unpdf": "^0.12.1",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@lingda/shared": "workspace:*",
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}

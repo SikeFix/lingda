@@ -1,0 +1,29 @@
+name: CI
+
+# 类型检查与构建放在 GitHub 上跑，避免在生产服务器（内存紧张）上构建
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: pnpm install --registry=https://registry.npmjs.org
+      - name: Typecheck
+        run: pnpm -r run typecheck
+      - name: Build
+        run: |
+          pnpm --filter @lingda/widget build
+          pnpm --filter @lingda/console build
+          pnpm --filter @lingda/server build

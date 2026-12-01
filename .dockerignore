@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+.git
+data
+backups
+deploy/.env
+*.log
+brand/logo-raw.png
